@@ -158,3 +158,42 @@
     }
   }, 700);
 })();
+
+(function () {
+  function addDesk() {
+    var room = document.querySelector('.tml-room');
+    if (!room || room.querySelector('[data-vidiq]')) return;
+    var src = room.querySelector('.tml-cell');
+    if (!src) return;
+    var cell = src.cloneNode(true);
+    cell.setAttribute('data-vidiq', '1');
+    cell.style.left = '22%';
+    cell.style.top = '40%';
+    cell.style.width = '17%';
+    var name = cell.querySelector('.tml-name');
+    if (name) name.textContent = 'vidIQ';
+    var roleEl = cell.querySelector('.tml-role');
+    if (roleEl) roleEl.textContent = 'أفكار الفيديوهات';
+    var dot = cell.querySelector('.tml-dot');
+    if (dot) dot.style.background = '#f2b13c';
+    cell.setAttribute('aria-label', 'vidIQ، مستني');
+    cell.addEventListener('click', function (e) {
+      e.stopPropagation();
+      e.preventDefault();
+      window.dispatchEvent(new CustomEvent('tml-open', { detail: { name: 'vidIQ', role: 'Video Ideas' } }));
+    }, true);
+    room.appendChild(cell);
+  }
+  window.addEventListener('tml-open', function (e) {
+    var detail = e.detail || {};
+    var ev = document.createElement('div');
+    ev.className = 'tml-panel';
+    ev.setAttribute('data-fake', '1');
+    ev.style.display = 'none';
+    var n = document.createElement('div'); n.className = 'tml-panel-name'; n.textContent = detail.name;
+    var r = document.createElement('p'); r.className = 'tml-panel-role'; r.textContent = detail.role;
+    ev.appendChild(n); ev.appendChild(r);
+    document.body.appendChild(ev);
+  });
+  setInterval(addDesk, 1200);
+})();
