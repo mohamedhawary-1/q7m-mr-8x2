@@ -199,7 +199,7 @@
 })();
 
 (function () {
-  var OFFICE = 'https://lh3.googleusercontent.com/d/14UkznwgJWnVuPLFx4VpIN7dtBBy994x1=w760';
+  var OFFICE = 'https://lh3.googleusercontent.com/d/1jsgiu3hp5DV0xv1p5dEMfKgwKaDJ0Bmd=w780';
   var bar = null, overlay = null;
 
   function sceneStyle() {
