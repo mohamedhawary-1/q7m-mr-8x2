@@ -11,13 +11,19 @@
   }
   function requestText(n, r, t) { return 'طلب لـ ' + n + ' (' + r + '): ' + t; }
 
+  function parseJson(txt) {
+    try { return JSON.parse(txt); } catch (e) { return null; }
+  }
+
   function fetchReplies(withKey) {
     var k = withKey || key();
-    if (!k) return Promise.reject({ code: 'nokey' });
-    return fetch(WEB_APP + '?t=' + encodeURIComponent(k) + '&x=' + Date.now(), { cache: 'no-store' })
-      .then(function (res) { return res.json(); })
-      .then(function (json) {
-        if (!json || json.ok !== true) return Promise.reject({ code: (json && json.error) || 'failed' });
+    var url = WEB_APP + '?x=' + Date.now() + (k ? '&t=' + encodeURIComponent(k) : '');
+    return fetch(url, { cache: 'no-store', credentials: 'include' })
+      .then(function (res) { return res.text(); })
+      .then(function (txt) {
+        var json = parseJson(txt);
+        if (!json) return Promise.reject({ code: 'signin' });
+        if (json.ok !== true) return Promise.reject({ code: json.error || 'failed' });
         return json.replies || [];
       });
   }
@@ -48,7 +54,8 @@
       '.tml-key-row{display:flex;gap:8px;margin-bottom:8px}',
       '.tml-key-row[hidden]{display:none}',
       '.tml-key-in{flex:1;font:inherit;font-size:12.5px;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e7edf5}',
-      '.tml-key-btn{font:inherit;font-size:12.5px;padding:9px 14px;border-radius:10px;border:1px solid rgba(224,176,98,.6);background:rgba(224,176,98,.14);color:#f3e3c8;cursor:pointer}'
+      '.tml-key-btn{font:inherit;font-size:12.5px;padding:9px 14px;border-radius:10px;border:1px solid rgba(224,176,98,.6);background:rgba(224,176,98,.14);color:#f3e3c8;cursor:pointer}',
+      '.tml-key-google{font:inherit;font-size:12.5px;padding:9px 14px;border-radius:10px;border:none;background:#e0b062;color:#1a1408;font-weight:600;cursor:pointer}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -61,7 +68,7 @@
     sheet.setAttribute('lang', 'ar');
     sheet.hidden = true;
     sheet.innerHTML = '<div class="tml-chat-head"><span class="tml-chat-who"></span><button type="button" class="tml-chat-x" aria-label="اقفل">×</button></div>' +
-      '<div class="tml-key-row" hidden><input class="tml-key-in" type="password" placeholder="رمز الدخول" aria-label="رمز الدخول" /><button type="button" class="tml-key-btn">دخول</button></div>' +
+      '<div class="tml-key-row" hidden><button type="button" class="tml-key-google">تسجيل الدخول بجوجل</button><input class="tml-key-in" type="password" placeholder="أو رمز الدخول" aria-label="رمز الدخول" /><button type="button" class="tml-key-btn">دخول</button></div>' +
       '<div class="tml-chat-log"></div>' +
       '<p class="tml-chat-note" hidden></p>' +
       '<div class="tml-chat-row"><input class="tml-chat-in" type="text" /><button type="button" class="tml-chat-send">إرسال</button></div>' +
@@ -76,6 +83,7 @@
     sheet.querySelector('.tml-chat-x').addEventListener('click', close);
     sheet.querySelector('.tml-chat-send').addEventListener('click', send);
     sheet.querySelector('.tml-key-btn').addEventListener('click', submitKey);
+    sheet.querySelector('.tml-key-google').addEventListener('click', function () { window.open(WEB_APP, '_blank'); });
     inputEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
     keyInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitKey(); });
   }
@@ -114,7 +122,8 @@
     empty: 'الرسالة فاضية، مبعتتهاش',
     denied: 'الرمز مرفوض، اكتبه تاني',
     failed: 'مش قادر أبعت دلوقتي',
-    unknown: 'مش قادر أتأكد إنها وصلت'
+    unknown: 'مش قادر أتأكد إنها وصلت',
+    signin: 'محتاج تسجيل دخول جوجل'
   };
 
   function render() {
@@ -157,9 +166,9 @@
       render();
     }).catch(function (err) {
       var code = (err && err.code) || '';
-      if (code === 'unauthorized' || code === 'nokey') {
+      if (code === 'signin' || code === 'unauthorized' || code === 'nokey') {
         keyNeeded(true);
-        note(code === 'unauthorized' ? 'الرمز مرفوض. اكتبه تاني.' : 'اكتب رمز الدخول عشان تشوف الردود.');
+        note(code === 'unauthorized' ? 'الرمز مرفوض. اكتبه تاني.' : 'سجّل دخول جوجل الأول عشان تشوف الردود.');
       } else {
         note('الشيت مش فاتح دلوقتي.');
       }
@@ -170,20 +179,21 @@
     var text = (inputEl.value || '').trim();
     if (!text || !agent) return;
     var k = key();
-    if (!k) { keyNeeded(true); note('اكتب رمز الدخول الأول.'); return; }
     inputEl.value = '';
     var item = { text: requestText(agent, role, text), status: 'sending' };
     sent.push(item);
     render();
     var body = new URLSearchParams();
-    body.set('t', k);
+    if (k) body.set('t', k);
     body.set('from', 'mohamed');
     body.set('agent', agent);
     body.set('message', item.text);
-    fetch(WEB_APP, { method: 'POST', body: body })
-      .then(function (res) { return res.json(); })
-      .then(function (json) {
-        if (json && json.ok) item.status = 'sent';
+    fetch(WEB_APP, { method: 'POST', body: body, credentials: 'include' })
+      .then(function (res) { return res.text(); })
+      .then(function (txt) {
+        var json = parseJson(txt);
+        if (!json) { item.status = 'signin'; keyNeeded(true); note('سجّل دخول جوجل الأول عشان تبعت.'); }
+        else if (json.ok) item.status = 'sent';
         else if (json && json.skipped) item.status = 'empty';
         else if (json && json.error === 'unauthorized') { item.status = 'denied'; keyNeeded(true); }
         else if (json && json.error === 'rate') { item.status = 'failed'; note('بعته كتير في وقت قصير. استنى شوية.'); }
@@ -200,7 +210,7 @@
     nameEl.textContent = 'كلّم ' + name + (roleText ? ' · ' + roleText : '');
     inputEl.placeholder = 'اكتب طلبك لـ ' + name + '…';
     sheet.hidden = false;
-    keyNeeded(!key());
+    keyNeeded(false);
     render();
     if (poll) clearInterval(poll);
     load();
