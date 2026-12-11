@@ -270,3 +270,9 @@
     }
   }, 400);
 })();
+
+(function () {
+  var s = document.createElement('style');
+  s.textContent = '.tml-office-scene img{width:100%!important;height:100%!important;object-fit:cover;object-position:center center;display:block}' + '.tml-office-scene{background:#070a0e}';
+  document.head.appendChild(s);
+})();
