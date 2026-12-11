@@ -18,7 +18,7 @@
   function fetchReplies(withKey) {
     var k = withKey || key();
     var url = WEB_APP + '?x=' + Date.now() + (k ? '&t=' + encodeURIComponent(k) : '');
-    return fetch(url, { cache: 'no-store', credentials: 'include' })
+    return fetch(url, { cache: 'no-store' })
       .then(function (res) { return res.text(); })
       .then(function (txt) {
         var json = parseJson(txt);
@@ -188,7 +188,7 @@
     body.set('from', 'mohamed');
     body.set('agent', agent);
     body.set('message', item.text);
-    fetch(WEB_APP, { method: 'POST', body: body, credentials: 'include' })
+    fetch(WEB_APP, { method: 'POST', body: body })
       .then(function (res) { return res.text(); })
       .then(function (txt) {
         var json = parseJson(txt);
