@@ -6,7 +6,8 @@
   "role": "Second Reviewer",
   "state": "waiting",
   "doing": "مستني أول خلاصة من كلود يراجعها ويطلع منها أسئلة اختبار.",
-  "updated": "9 ديسمبر، 2:30 م"
+  "updated": "9 ديسمبر، 2:30 م",
+  "short": "مراجعة المحتوى"
  },
  {
   "id": "claude",
@@ -15,7 +16,8 @@
   "role": "Curriculum Coach",
   "state": "working",
   "doing": "بيدرس كورسات ويلخصها لكل مجال، ويراجع شغل باقي الأقسام.",
-  "updated": "9 ديسمبر، 2:30 م"
+  "updated": "9 ديسمبر، 2:30 م",
+  "short": "إعداد المناهج"
  },
  {
   "id": "ffmpeg",
@@ -24,7 +26,8 @@
   "role": "Video Editor & Mixer",
   "state": "waiting",
   "doing": "مستني لقطات كليوباترا تخلص عشان يبدأ يقطّع ويركّب.",
-  "updated": "9 ديسمبر، 2:31 م"
+  "updated": "9 ديسمبر، 2:31 م",
+  "short": "مونتاج الفيديو"
  },
  {
   "id": "fiverr",
@@ -33,7 +36,8 @@
   "role": "Project Hunter",
   "state": "waiting",
   "doing": "مفيش شغل جاري. جاهز يجهّز أول خدمة.",
-  "updated": "9 ديسمبر، 2:30 م"
+  "updated": "9 ديسمبر، 2:30 م",
+  "short": "تقديم العروض"
  },
  {
   "id": "kafiil",
@@ -42,7 +46,8 @@
   "role": "Project Hunter",
   "state": "working",
   "doing": "3 عروض نشطة على المنصة، وقواعد السحب اتأكدت: حد أدنى 10 دولار وتعليق 8 أيام.",
-  "updated": "9 ديسمبر، 6:43 م"
+  "updated": "9 ديسمبر، 6:43 م",
+  "short": "تقديم العروض"
  },
  {
   "id": "khamsat",
@@ -51,7 +56,8 @@
   "role": "Project Hunter",
   "state": "waiting",
   "doing": "مفيش شغل جاري. جاهز يجهّز أول خدمة.",
-  "updated": "9 ديسمبر، 2:30 م"
+  "updated": "9 ديسمبر، 2:30 م",
+  "short": "تقديم العروض"
  },
  {
   "id": "linkedin",
@@ -60,7 +66,8 @@
   "role": "Content & Outreach",
   "state": "working",
   "doing": "البروفايل اتعدل لـ Data Analyst & Excel Specialist، وأول بوست اتنشر 6:37 م.",
-  "updated": "9 ديسمبر، 6:37 م"
+  "updated": "9 ديسمبر، 6:37 م",
+  "short": "محتوى وتواصل"
  },
  {
   "id": "meta",
@@ -69,7 +76,8 @@
   "role": "Facebook & Instagram",
   "state": "working",
   "doing": "انستجرام اتربط بصفحة «اللي فات ماماتش» الساعة 6:27 م، وبيفعّل إذن رسايل انستجرام.",
-  "updated": "9 ديسمبر، 6:27 م"
+  "updated": "9 ديسمبر، 6:27 م",
+  "short": "إدارة الصفحات"
  },
  {
   "id": "mostaql",
@@ -78,7 +86,8 @@
   "role": "Project Hunter",
   "state": "waiting",
   "doing": "البروفايل جاهز وتحت المراجعة، والاسم بيتغيّر لاسم البطاقة.",
-  "updated": "9 ديسمبر، 6:43 م"
+  "updated": "9 ديسمبر، 6:43 م",
+  "short": "تقديم العروض"
  },
  {
   "id": "muse",
@@ -87,7 +96,8 @@
   "role": "Visuals, Clips & Audio",
   "state": "working",
   "doing": "طبقة الـSFX خلصت مضبوطة، وفاضل كليبات الحركة.",
-  "updated": "9 ديسمبر، 6:43 م"
+  "updated": "9 ديسمبر، 6:43 م",
+  "short": "صور وكليبات"
  },
  {
   "id": "nafezly",
@@ -96,7 +106,8 @@
   "role": "Project Hunter",
   "state": "working",
   "doing": "التوثيق اتقبل، و3 عروض مقدمة بـ10 دولار لكل واحد.",
-  "updated": "10 ديسمبر، 4:33 ص"
+  "updated": "10 ديسمبر، 4:33 ص",
+  "short": "تقديم العروض"
  },
  {
   "id": "numbers",
@@ -105,7 +116,8 @@
   "role": "Numbers Analyst",
   "state": "working",
   "doing": "بيجمع أرقام كل منصة في شيت واحد وربطها بداشبورد جوجل. أول صف اتملى النهاردة من يوتيوب وانستجرام وكفيل.",
-  "updated": "9 ديسمبر، 3:10 م"
+  "updated": "9 ديسمبر، 3:10 م",
+  "short": "تحليل الأرقام"
  },
  {
   "id": "premium",
@@ -114,7 +126,8 @@
   "role": "Advanced Analytics",
   "state": "empty",
   "doing": "مش موظف دلوقتي، ومحتاج اشتراك مدفوع.",
-  "updated": "9 ديسمبر، 2:30 م"
+  "updated": "9 ديسمبر، 2:30 م",
+  "short": "تحليلات"
  },
  {
   "id": "rania",
@@ -123,7 +136,8 @@
   "role": "Executive Director",
   "state": "working",
   "doing": "بتدير كل الأقسام: صفحة فيسبوك وانستجرام شغالين، تيكتوك اتظبط (@ellyfatmamatsh)، لقطات كليوباترا 74 من 111، وتوثيق مستقل وكفيل متقدّم ومستني المراجعة.",
-  "updated": "9 ديسمبر، 4:22 م"
+  "updated": "9 ديسمبر، 4:22 م",
+  "short": "إدارة الشركة"
  },
  {
   "id": "sheets",
@@ -132,7 +146,8 @@
   "role": "Reports & Delivery",
   "state": "waiting",
   "doing": "مستني أول شغل إكسل أو تقرير يوصله.",
-  "updated": "9 ديسمبر، 2:30 م"
+  "updated": "9 ديسمبر، 2:30 م",
+  "short": "تقارير وشيتات"
  },
  {
   "id": "tiktok",
@@ -141,7 +156,8 @@
   "role": "TikTok Publisher",
   "state": "working",
   "doing": "اليوزر @ellyfatmamatsh جاهز، وفيديو أبو الهول جاي بعد يوتيوب ضمن النشر المتعدد.",
-  "updated": "9 ديسمبر، 6:43 م"
+  "updated": "9 ديسمبر، 6:43 م",
+  "short": "نشر المقاطع"
  },
  {
   "id": "upwork",
@@ -150,7 +166,8 @@
   "role": "Project Hunter",
   "state": "waiting",
   "doing": "مفيش شغل جاري. لسه محتاج أول عرض يتقدّم.",
-  "updated": "9 ديسمبر، 2:30 م"
+  "updated": "9 ديسمبر، 2:30 م",
+  "short": "تقديم العروض"
  },
  {
   "id": "youtube",
@@ -159,6 +176,7 @@
   "role": "YouTube Publisher",
   "state": "working",
   "doing": "فيديو أبو الهول متجدول 8 مساءً على القناة، وبعده فيسبوك وانستجرام وتيك توك.",
-  "updated": "9 ديسمبر، 6:43 م"
+  "updated": "9 ديسمبر، 6:43 م",
+  "short": "نشر الفيديو"
  }
 ]
