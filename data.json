@@ -1,182 +1,192 @@
 [
  {
-  "id": "chatgpt",
   "dept": "train",
+  "doing": "مستني أول خلاصة من كلود يراجعها ويطلع منها أسئلة اختبار.",
+  "id": "chatgpt",
   "name": "ChatGPT",
   "role": "Second Reviewer",
+  "short": "مراجعة المحتوى",
   "state": "waiting",
-  "doing": "مستني أول خلاصة من كلود يراجعها ويطلع منها أسئلة اختبار.",
-  "updated": "9 ديسمبر، 2:30 م",
-  "short": "مراجعة المحتوى"
+  "updated": "9 ديسمبر، 2:30 م"
  },
  {
-  "id": "claude",
   "dept": "train",
+  "doing": "بيدرس كورسات ويلخصها لكل مجال، ويراجع شغل باقي الأقسام.",
+  "id": "claude",
   "name": "Claude",
   "role": "Curriculum Coach",
+  "short": "إعداد المناهج",
   "state": "working",
-  "doing": "بيدرس كورسات ويلخصها لكل مجال، ويراجع شغل باقي الأقسام.",
-  "updated": "9 ديسمبر، 2:30 م",
-  "short": "إعداد المناهج"
+  "updated": "9 ديسمبر، 2:30 م"
  },
  {
-  "id": "ffmpeg",
   "dept": "content",
+  "doing": "مستني لقطات كليوباترا تخلص عشان يبدأ يقطّع ويركّب.",
+  "id": "ffmpeg",
   "name": "ffmpeg",
   "role": "Video Editor & Mixer",
+  "short": "مونتاج الفيديو",
   "state": "waiting",
-  "doing": "مستني لقطات كليوباترا تخلص عشان يبدأ يقطّع ويركّب.",
-  "updated": "9 ديسمبر، 2:31 م",
-  "short": "مونتاج الفيديو"
+  "updated": "9 ديسمبر، 2:31 م"
  },
  {
-  "id": "fiverr",
   "dept": "services",
+  "doing": "مفيش شغل جاري. جاهز يجهّز أول خدمة.",
+  "id": "fiverr",
   "name": "Fiverr",
   "role": "Project Hunter",
+  "short": "تقديم العروض",
   "state": "waiting",
-  "doing": "مفيش شغل جاري. جاهز يجهّز أول خدمة.",
-  "updated": "9 ديسمبر، 2:30 م",
-  "short": "تقديم العروض"
+  "updated": "9 ديسمبر، 2:30 م"
  },
  {
-  "id": "kafiil",
   "dept": "services",
+  "doing": "3 عروض نشطة على المنصة، وقواعد السحب اتأكدت: حد أدنى 10 دولار وتعليق 8 أيام.",
+  "id": "kafiil",
   "name": "Kafiil",
   "role": "Project Hunter",
+  "short": "تقديم العروض",
   "state": "working",
-  "doing": "3 عروض نشطة على المنصة، وقواعد السحب اتأكدت: حد أدنى 10 دولار وتعليق 8 أيام.",
-  "updated": "9 ديسمبر، 6:43 م",
-  "short": "تقديم العروض"
+  "updated": "9 ديسمبر، 6:43 م"
  },
  {
-  "id": "khamsat",
   "dept": "services",
+  "doing": "مفيش شغل جاري. جاهز يجهّز أول خدمة.",
+  "id": "khamsat",
   "name": "Khamsat",
   "role": "Project Hunter",
+  "short": "تقديم العروض",
   "state": "waiting",
-  "doing": "مفيش شغل جاري. جاهز يجهّز أول خدمة.",
-  "updated": "9 ديسمبر، 2:30 م",
-  "short": "تقديم العروض"
+  "updated": "9 ديسمبر، 2:30 م"
  },
  {
-  "id": "linkedin",
   "dept": "growth",
+  "doing": "البروفايل اتعدل لـ Data Analyst & Excel Specialist، وأول بوست اتنشر 6:37 م.",
+  "id": "linkedin",
   "name": "LinkedIn",
   "role": "Content & Outreach",
+  "short": "محتوى وتواصل",
   "state": "working",
-  "doing": "البروفايل اتعدل لـ Data Analyst & Excel Specialist، وأول بوست اتنشر 6:37 م.",
-  "updated": "9 ديسمبر، 6:37 م",
-  "short": "محتوى وتواصل"
+  "updated": "9 ديسمبر، 6:37 م"
  },
  {
-  "id": "meta",
   "dept": "content",
+  "doing": "انستجرام اتربط بصفحة «اللي فات ماماتش» الساعة 6:27 م، وبيفعّل إذن رسايل انستجرام.",
+  "id": "meta",
   "name": "Meta Business Suite",
   "role": "Facebook & Instagram",
+  "short": "إدارة الصفحات",
   "state": "working",
-  "doing": "انستجرام اتربط بصفحة «اللي فات ماماتش» الساعة 6:27 م، وبيفعّل إذن رسايل انستجرام.",
-  "updated": "9 ديسمبر، 6:27 م",
-  "short": "إدارة الصفحات"
+  "updated": "9 ديسمبر، 6:27 م"
  },
  {
-  "id": "mostaql",
   "dept": "services",
+  "doing": "البروفايل جاهز وتحت المراجعة، والاسم بيتغيّر لاسم البطاقة.",
+  "id": "mostaql",
   "name": "Mostaql",
   "role": "Project Hunter",
+  "short": "تقديم العروض",
   "state": "waiting",
-  "doing": "البروفايل جاهز وتحت المراجعة، والاسم بيتغيّر لاسم البطاقة.",
-  "updated": "9 ديسمبر، 6:43 م",
-  "short": "تقديم العروض"
+  "updated": "9 ديسمبر، 6:43 م"
  },
  {
-  "id": "muse",
   "dept": "content",
+  "doing": "طبقة الـSFX خلصت مضبوطة، وفاضل كليبات الحركة.",
+  "id": "muse",
   "name": "Muse",
   "role": "Visuals, Clips & Audio",
+  "short": "صور وكليبات",
   "state": "working",
-  "doing": "طبقة الـSFX خلصت مضبوطة، وفاضل كليبات الحركة.",
-  "updated": "9 ديسمبر، 6:43 م",
-  "short": "صور وكليبات"
+  "updated": "9 ديسمبر، 6:43 م"
  },
  {
-  "id": "nafezly",
   "dept": "services",
+  "doing": "التوثيق اتقبل، و3 عروض مقدمة بـ10 دولار لكل واحد.",
+  "id": "nafezly",
   "name": "Nafezly",
   "role": "Project Hunter",
+  "short": "تقديم العروض",
   "state": "working",
-  "doing": "التوثيق اتقبل، و3 عروض مقدمة بـ10 دولار لكل واحد.",
-  "updated": "10 ديسمبر، 4:33 ص",
-  "short": "تقديم العروض"
+  "updated": "10 ديسمبر، 4:33 ص"
  },
  {
-  "id": "numbers",
   "dept": "content",
+  "doing": "بيجمع أرقام كل منصة في شيت واحد وربطها بداشبورد جوجل. أول صف اتملى النهاردة من يوتيوب وانستجرام وكفيل.",
+  "id": "numbers",
   "name": "Numbers Dashboard",
   "role": "Numbers Analyst",
+  "short": "تحليل الأرقام",
   "state": "working",
-  "doing": "بيجمع أرقام كل منصة في شيت واحد وربطها بداشبورد جوجل. أول صف اتملى النهاردة من يوتيوب وانستجرام وكفيل.",
-  "updated": "9 ديسمبر، 3:10 م",
-  "short": "تحليل الأرقام"
+  "updated": "9 ديسمبر، 3:10 م"
  },
  {
-  "id": "premium",
   "dept": "growth",
+  "doing": "مش موظف دلوقتي، ومحتاج اشتراك مدفوع.",
+  "id": "premium",
   "name": "LinkedIn Premium",
   "role": "Advanced Analytics",
+  "short": "تحليلات",
   "state": "empty",
-  "doing": "مش موظف دلوقتي، ومحتاج اشتراك مدفوع.",
-  "updated": "9 ديسمبر، 2:30 م",
-  "short": "تحليلات"
+  "updated": "9 ديسمبر، 2:30 م"
  },
  {
-  "id": "rania",
   "dept": "boss",
+  "doing": "بتدير كل الأقسام: صفحة فيسبوك وانستجرام شغالين، تيكتوك اتظبط (@ellyfatmamatsh)، لقطات كليوباترا 74 من 111، وتوثيق مستقل وكفيل متقدّم ومستني المراجعة.",
+  "id": "rania",
   "name": "Roro",
   "role": "Executive Director",
+  "short": "إدارة الشركة",
   "state": "working",
-  "doing": "بتدير كل الأقسام: صفحة فيسبوك وانستجرام شغالين، تيكتوك اتظبط (@ellyfatmamatsh)، لقطات كليوباترا 74 من 111، وتوثيق مستقل وكفيل متقدّم ومستني المراجعة.",
-  "updated": "9 ديسمبر، 4:22 م",
-  "short": "إدارة الشركة"
+  "updated": "9 ديسمبر، 4:22 م"
  },
  {
-  "id": "sheets",
   "dept": "services",
+  "doing": "مستني أول شغل إكسل أو تقرير يوصله.",
+  "id": "sheets",
   "name": "Google Sheets",
   "role": "Reports & Delivery",
+  "short": "تقارير وشيتات",
   "state": "waiting",
-  "doing": "مستني أول شغل إكسل أو تقرير يوصله.",
-  "updated": "9 ديسمبر، 2:30 م",
-  "short": "تقارير وشيتات"
+  "updated": "9 ديسمبر، 2:30 م"
  },
  {
-  "id": "tiktok",
   "dept": "content",
+  "doing": "اليوزر @ellyfatmamatsh جاهز، وفيديو أبو الهول جاي بعد يوتيوب ضمن النشر المتعدد.",
+  "id": "tiktok",
   "name": "TikTok",
   "role": "TikTok Publisher",
+  "short": "نشر المقاطع",
   "state": "working",
-  "doing": "اليوزر @ellyfatmamatsh جاهز، وفيديو أبو الهول جاي بعد يوتيوب ضمن النشر المتعدد.",
-  "updated": "9 ديسمبر، 6:43 م",
-  "short": "نشر المقاطع"
+  "updated": "9 ديسمبر، 6:43 م"
  },
  {
-  "id": "upwork",
   "dept": "services",
+  "doing": "مفيش شغل جاري. لسه محتاج أول عرض يتقدّم.",
+  "id": "upwork",
   "name": "Upwork",
   "role": "Project Hunter",
+  "short": "تقديم العروض",
   "state": "waiting",
-  "doing": "مفيش شغل جاري. لسه محتاج أول عرض يتقدّم.",
-  "updated": "9 ديسمبر، 2:30 م",
-  "short": "تقديم العروض"
+  "updated": "9 ديسمبر، 2:30 م"
  },
  {
-  "id": "youtube",
+  "id": "vidiq",
   "dept": "content",
+  "name": "vidIQ",
+  "role": "Video Ideas",
+  "short": "أفكار الفيديوهات",
+  "state": "waiting",
+  "doing": "مستني أول طلب أفكار يبدأ فيه.",
+  "updated": "11 ديسمبر، 8:10 م"
+ },
+ {
+  "dept": "content",
+  "doing": "فيديو أبو الهول متجدول 8 مساءً على القناة، وبعده فيسبوك وانستجرام وتيك توك.",
+  "id": "youtube",
   "name": "YouTube Studio",
   "role": "YouTube Publisher",
+  "short": "نشر الفيديو",
   "state": "working",
-  "doing": "فيديو أبو الهول متجدول 8 مساءً على القناة، وبعده فيسبوك وانستجرام وتيك توك.",
-  "updated": "9 ديسمبر، 6:43 م",
-  "short": "نشر الفيديو"
+  "updated": "9 ديسمبر، 6:43 م"
  }
 ]
