@@ -194,12 +194,13 @@
     var r = document.createElement('p'); r.className = 'tml-panel-role'; r.textContent = detail.role;
     ev.appendChild(n); ev.appendChild(r);
     document.body.appendChild(ev);
+    setTimeout(function () { if (ev.parentNode) ev.parentNode.removeChild(ev); }, 1600);
   });
   setInterval(addDesk, 1200);
 })();
 
 (function () {
-  var OFFICE = 'https://lh3.googleusercontent.com/d/1jsgiu3hp5DV0xv1p5dEMfKgwKaDJ0Bmd=w780';
+  var OFFICE = 'https://lh3.googleusercontent.com/d/1VJFvMF8cZ3a0xz1e76gf8yI_SvjZ4m2x=w780';
   var bar = null, overlay = null;
 
   function sceneStyle() {
@@ -213,7 +214,10 @@
       '.tml-office-scene{position:fixed;inset:0;z-index:9998;background:#070a0e;overflow:auto;direction:rtl}',
       '.tml-office-scene img{width:100%;display:block}',
       '.tml-office-plate{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:14px;background:rgba(10,12,16,.75);border:1px solid rgba(224,176,98,.5)}',
-      '.tml-office-back{position:absolute;top:14px;left:14px;font:inherit;font-size:12.5px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,16,.75);color:#e7edf5;cursor:pointer}'
+      '.tml-office-back{position:absolute;top:14px;left:14px;font:inherit;font-size:12.5px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,16,.75);color:#e7edf5;cursor:pointer}',
+      '.tml-office-agent{position:absolute;left:84%;top:33%;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:12px;background:rgba(10,12,16,.84);border:1px solid rgba(242,177,60,.65);color:#e7edf5;cursor:pointer;z-index:3;font:inherit}',
+      '.tml-office-agent .tml-name{font-size:11.5px}',
+      '.tml-office-agent .tml-role{font-size:10px;color:#b9c4d1}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -252,6 +256,16 @@
         '<button type="button" class="tml-office-back">انزل للمكتب الرئيسي</button>';
       overlay.querySelector('.tml-office-back').addEventListener('click', function () { setScene('room'); });
       document.body.appendChild(overlay);
+      var agentBtn = document.createElement('button');
+      agentBtn.type = 'button';
+      agentBtn.className = 'tml-office-agent';
+      agentBtn.setAttribute('aria-label', 'ChatGPT، مراجعة المحتوى');
+      agentBtn.innerHTML = '<span class="tml-dot" style="background:#f2b13c"></span><span class="tml-labels"><span class="tml-name">ChatGPT</span><span class="tml-role">مراجعة المحتوى</span></span>';
+      agentBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        window.dispatchEvent(new CustomEvent('tml-open', { detail: { name: 'ChatGPT', role: 'Second Reviewer' } }));
+      });
+      overlay.appendChild(agentBtn);
     }
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';
