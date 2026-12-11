@@ -197,3 +197,76 @@
   });
   setInterval(addDesk, 1200);
 })();
+
+(function () {
+  var OFFICE = 'https://lh3.googleusercontent.com/d/14UkznwgJWnVuPLFx4VpIN7dtBBy994x1=w760';
+  var bar = null, overlay = null;
+
+  function sceneStyle() {
+    if (document.getElementById('tml-scene-css')) return;
+    var s = document.createElement('style');
+    s.id = 'tml-scene-css';
+    s.textContent = [
+      '.tml-scenes{display:flex;gap:8px;justify-content:center;margin:10px 0 8px;direction:rtl}',
+      '.tml-scenes button{font:inherit;font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#cfd8e3;cursor:pointer}',
+      '.tml-scenes button.is-on{background:rgba(224,176,98,.18);border-color:#e0b062;color:#f3e3c8}',
+      '.tml-office-scene{position:fixed;inset:0;z-index:9998;background:#070a0e;overflow:auto;direction:rtl}',
+      '.tml-office-scene img{width:100%;display:block}',
+      '.tml-office-plate{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:14px;background:rgba(10,12,16,.75);border:1px solid rgba(224,176,98,.5)}',
+      '.tml-office-back{position:absolute;top:14px;left:14px;font:inherit;font-size:12.5px;padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(10,12,16,.75);color:#e7edf5;cursor:pointer}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+
+  function build() {
+    sceneStyle();
+    bar = document.createElement('div');
+    bar.className = 'tml-scenes';
+    bar.setAttribute('dir', 'rtl');
+    bar.innerHTML = '<button type="button" data-scene="room" class="is-on">مكتب الشركة</button><button type="button" data-scene="office">مكتب محمد</button>';
+    var brand = document.querySelector('.tml-brand');
+    if (brand && brand.parentNode) brand.parentNode.insertBefore(bar, brand.nextSibling);
+    else document.body.insertBefore(bar, document.body.firstChild);
+    bar.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('button') : null;
+      if (!b) return;
+      setScene(b.getAttribute('data-scene'));
+    });
+  }
+
+  function setScene(scene) {
+    var buttons = bar.querySelectorAll('button');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].className = buttons[i].getAttribute('data-scene') === scene ? 'is-on' : '';
+    }
+    if (scene === 'office') openOffice(); else closeOffice();
+  }
+
+  function openOffice() {
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.className = 'tml-office-scene';
+      overlay.setAttribute('dir', 'rtl');
+      overlay.innerHTML = '<img src="' + OFFICE + '" alt="مكتب محمد في الدور التاني: مكتب خشب، لمبة دافئة، وشباك على المدينة بالليل" />' +
+        '<div class="tml-office-plate"><span class="tml-dot" style="background:#e0b062"></span><span class="tml-labels"><span class="tml-name">محمد</span><span class="tml-role">صاحب الشركة</span></span></div>' +
+        '<button type="button" class="tml-office-back">انزل للمكتب الرئيسي</button>';
+      overlay.querySelector('.tml-office-back').addEventListener('click', function () { setScene('room'); });
+      document.body.appendChild(overlay);
+    }
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeOffice() {
+    if (overlay) overlay.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  var tries = 0;
+  var iv = setInterval(function () {
+    if (document.querySelector('.tml-brand') || ++tries > 40) {
+      clearInterval(iv);
+      build();
+    }
+  }, 400);
+})();
