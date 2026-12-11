@@ -168,7 +168,7 @@
       var code = (err && err.code) || '';
       if (code === 'signin' || code === 'unauthorized' || code === 'nokey') {
         keyNeeded(true);
-        note(code === 'unauthorized' ? 'الرمز مرفوض. اكتبه تاني.' : 'سجّل دخول جوجل الأول عشان تشوف الردود.');
+        note(code === 'unauthorized' && key() ? 'الرمز مرفوض. اكتبه تاني.' : 'اكتب رمز الدخول عشان تشوف الردود.');
       } else {
         note('الشيت مش فاتح دلوقتي.');
       }
