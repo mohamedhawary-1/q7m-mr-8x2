@@ -1,0 +1,160 @@
+(function () {
+  var WEB_APP = 'https://script.google.com/macros/s/AKfycby2JMBoAiY55hw7Z1XYQ8Ew0D2pYHdKLNxKwTjZYErjlrAQrYbzq4Ha9mAOmDMUj9w65Q/exec';
+  var sheet = null, listEl = null, inputEl = null, nameEl = null, noteEl = null;
+  var agent = '', role = '', rows = [], pending = [], poll = null, lastPanelName = '';
+
+  function requestText(n, r, t) { return 'طلب لـ ' + n + ' (' + r + '): ' + t; }
+
+  function fetchRows() {
+    return fetch(WEB_APP + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) { return res.json(); })
+      .then(function (json) { return (json && json.rows) || []; });
+  }
+
+  function style() {
+    if (document.getElementById('tml-chat-css')) return;
+    var s = document.createElement('style');
+    s.id = 'tml-chat-css';
+    s.textContent = [
+      '.tml-chat-sheet{position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0d1420;border-top:1px solid rgba(224,176,98,.45);border-radius:18px 18px 0 0;box-shadow:0 -18px 40px rgba(0,0,0,.6);padding:12px 14px 16px;font-family:inherit;color:#e7edf5;max-height:52vh;display:flex;flex-direction:column}',
+      '.tml-chat-sheet[hidden]{display:none}',
+      '.tml-chat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}',
+      '.tml-chat-who{font-size:14px;color:#f3e3c8}',
+      '.tml-chat-x{background:none;border:none;color:#8b98a8;font-size:22px;line-height:1;padding:0 4px;cursor:pointer}',
+      '.tml-chat-log{overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}',
+      '.tml-chat-empty{font-size:12.5px;color:#8b98a8;margin:0}',
+      '.tml-msg{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 11px}',
+      '.tml-msg.pending{opacity:.72}',
+      '.tml-msg p{margin:0}',
+      '.tml-msg .body{font-size:13px;line-height:1.6}',
+      '.tml-msg .reply{font-size:13px;line-height:1.6;margin-top:8px;padding-top:8px;border-top:1px dashed rgba(224,176,98,.4);color:#f3e3c8}',
+      '.tml-msg .state{font-size:11.5px;color:#8b98a8;margin-top:6px}',
+      '.tml-chat-note{font-size:12px;color:#ff9b9b;margin:0 0 6px}',
+      '.tml-chat-row{display:flex;gap:8px}',
+      '.tml-chat-in{flex:1;font:inherit;font-size:13px;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e7edf5}',
+      '.tml-chat-send{font:inherit;font-size:13px;padding:10px 16px;border-radius:12px;border:none;background:#e0b062;color:#1a1408;font-weight:600;cursor:pointer}',
+      '.tml-chat-hint{font-size:11.5px;color:#7d8a99;margin:8px 0 0;line-height:1.6}'
+    ].join('');
+    document.head.appendChild(s);
+  }
+
+  function build() {
+    style();
+    sheet = document.createElement('div');
+    sheet.className = 'tml-chat-sheet';
+    sheet.setAttribute('dir', 'rtl');
+    sheet.setAttribute('lang', 'ar');
+    sheet.hidden = true;
+    sheet.innerHTML = '<div class="tml-chat-head"><span class="tml-chat-who"></span><button type="button" class="tml-chat-x" aria-label="اقفل">×</button></div><div class="tml-chat-log"></div><p class="tml-chat-note" hidden></p><div class="tml-chat-row"><input class="tml-chat-in" type="text" /><button type="button" class="tml-chat-send">إرسال</button></div><p class="tml-chat-hint">الرسالة بتتسجل في شيت TML Chat، والرد بيظهر هنا لوحده خلال ٥ ثواني.</p>';
+    document.body.appendChild(sheet);
+    listEl = sheet.querySelector('.tml-chat-log');
+    inputEl = sheet.querySelector('.tml-chat-in');
+    nameEl = sheet.querySelector('.tml-chat-who');
+    noteEl = sheet.querySelector('.tml-chat-note');
+    sheet.querySelector('.tml-chat-x').addEventListener('click', close);
+    sheet.querySelector('.tml-chat-send').addEventListener('click', send);
+    inputEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
+  }
+
+  function note(text) {
+    noteEl.textContent = text || '';
+    noteEl.hidden = !text;
+  }
+
+  function render() {
+    var mine = rows.filter(function (row) { return row.agent === agent; });
+    var waiting = pending.filter(function (msg) {
+      return !rows.some(function (row) { return row.message === msg; });
+    });
+    listEl.innerHTML = '';
+    if (!mine.length && !waiting.length) {
+      var empty = document.createElement('p');
+      empty.className = 'tml-chat-empty';
+      empty.textContent = 'مفيش رسائل بينك وبين ' + agent + ' لسه.';
+      listEl.appendChild(empty);
+    }
+    mine.forEach(function (row) {
+      var box = document.createElement('div');
+      box.className = 'tml-msg';
+      var body = document.createElement('p'); body.className = 'body'; body.textContent = row.message;
+      box.appendChild(body);
+      var tail = document.createElement('p');
+      if (row.reply) { tail.className = 'reply'; tail.textContent = row.reply; }
+      else { tail.className = 'state'; tail.textContent = 'وصلت للشيت، مستني الرد'; }
+      box.appendChild(tail);
+      listEl.appendChild(box);
+    });
+    waiting.forEach(function (msg) {
+      var box = document.createElement('div');
+      box.className = 'tml-msg pending';
+      var body = document.createElement('p'); body.className = 'body'; body.textContent = msg;
+      var state = document.createElement('p'); state.className = 'state'; state.textContent = 'بيتبعت للشيت…';
+      box.appendChild(body); box.appendChild(state);
+      listEl.appendChild(box);
+    });
+    listEl.scrollTop = listEl.scrollHeight;
+  }
+
+  function load() {
+    return fetchRows().then(function (next) { rows = next; note(''); render(); })
+      .catch(function () { note('الشيت مش فاتح دلوقتي. الرد هيظهر أول ما يرجع.'); });
+  }
+
+  function send() {
+    var text = (inputEl.value || '').trim();
+    if (!text || !agent) return;
+    inputEl.value = '';
+    var message = requestText(agent, role, text);
+    pending.push(message);
+    render();
+    var body = new URLSearchParams();
+    body.set('from', 'mohamed');
+    body.set('agent', agent);
+    body.set('message', message);
+    fetch(WEB_APP, { method: 'POST', mode: 'no-cors', body: body })
+      .catch(function () { note('مش قادر أوصل للشيت. جرّب تاني.'); });
+    setTimeout(load, 2500);
+  }
+
+  function open(name, roleText) {
+    if (!sheet) build();
+    agent = name; role = roleText || ''; pending = [];
+    nameEl.textContent = 'كلّم ' + name + (roleText ? ' · ' + roleText : '');
+    inputEl.placeholder = 'اكتب طلبك لـ ' + name + '…';
+    sheet.hidden = false;
+    render();
+    if (poll) clearInterval(poll);
+    load();
+    poll = setInterval(load, 5000);
+  }
+
+  function close() {
+    if (sheet) sheet.hidden = true;
+    if (poll) { clearInterval(poll); poll = null; }
+    agent = '';
+    lastPanelName = '';
+  }
+
+  function panelName() {
+    var panel = document.querySelector('.tml-panel');
+    if (!panel) return '';
+    var n = panel.querySelector('.tml-panel-name');
+    return n ? n.textContent.trim() : '';
+  }
+
+  function panelRole() {
+    var panel = document.querySelector('.tml-panel');
+    if (!panel) return '';
+    var r = panel.querySelector('.tml-panel-role');
+    if (!r) return '';
+    return (r.textContent.split('·')[0] || '').trim();
+  }
+
+  setInterval(function () {
+    var name = panelName();
+    if (name && name !== lastPanelName) {
+      lastPanelName = name;
+      open(name, panelRole());
+    }
+  }, 700);
+})();
