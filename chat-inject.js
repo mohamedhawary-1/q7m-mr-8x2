@@ -1,7 +1,7 @@
 (function () {
   var WEB_APP = 'https://script.google.com/macros/s/AKfycbwNDtzAQ5_64GuTC9dgWdLkJWXRHpoQB6wANkyGtgC90C0SGZ1auV0ME3eIckc7-5gt1A/exec';
   var PAIR_URL = 'https://script.google.com/macros/s/AKfycbwtRz1eMDBHYM892O0_fCBmEjIicftKxPZzqQCoXOK5IsSHZc7aEUZL3kgtM_O-iUjiMw/exec';
-  var sheet = null, listEl = null, inputEl = null, nameEl = null, noteEl = null, keyRow = null, keyInput = null;
+  var sheet = null, listEl = null, inputEl = null, nameEl = null, noteEl = null, noteLink = null, keyRow = null, keyInput = null;
   var agent = '', role = '', replies = [], sent = [], poll = null, lastPanelName = '';
 
   function key() {
@@ -56,7 +56,9 @@
       '.tml-key-row[hidden]{display:none}',
       '.tml-key-in{flex:1;font:inherit;font-size:12.5px;padding:9px 11px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e7edf5}',
       '.tml-key-btn{font:inherit;font-size:12.5px;padding:9px 14px;border-radius:10px;border:1px solid rgba(224,176,98,.6);background:rgba(224,176,98,.14);color:#f3e3c8;cursor:pointer}',
-      '.tml-key-google{font:inherit;font-size:12.5px;padding:9px 14px;border-radius:10px;border:none;background:#e0b062;color:#1a1408;font-weight:600;cursor:pointer}'
+      '.tml-key-google{font:inherit;font-size:12.5px;padding:9px 14px;border-radius:10px;border:none;background:#e0b062;color:#1a1408;font-weight:600;cursor:pointer}',
+      '.tml-note-link{font:inherit;font-size:12px;padding:8px 12px;margin:0 0 8px;border-radius:10px;border:1px solid rgba(224,176,98,.6);background:rgba(224,176,98,.14);color:#f3e3c8;cursor:pointer}',
+      '.tml-note-link[hidden]{display:none}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -72,6 +74,7 @@
       '<div class="tml-key-row" hidden><button type="button" class="tml-key-google">اربط الجهاز</button><input class="tml-key-in" type="password" placeholder="اكتب كود الربط" aria-label="كود الربط" /><button type="button" class="tml-key-btn">دخول</button></div>' +
       '<div class="tml-chat-log"></div>' +
       '<p class="tml-chat-note" hidden></p>' +
+      '<button type="button" class="tml-note-link" hidden>افتح صفحة الربط</button>' +
       '<div class="tml-chat-row"><input class="tml-chat-in" type="text" /><button type="button" class="tml-chat-send">إرسال</button></div>' +
       '<p class="tml-chat-hint">الرسالة بتتسجل في شيت TML Chat، والردود بتظهر هنا لوحدها كل ٥ ثواني.</p>';
     document.body.appendChild(sheet);
@@ -79,20 +82,23 @@
     inputEl = sheet.querySelector('.tml-chat-in');
     nameEl = sheet.querySelector('.tml-chat-who');
     noteEl = sheet.querySelector('.tml-chat-note');
+    noteLink = sheet.querySelector('.tml-note-link');
     keyRow = sheet.querySelector('.tml-key-row');
     keyInput = null;
     sheet.querySelector('.tml-chat-x').addEventListener('click', close);
     sheet.querySelector('.tml-chat-send').addEventListener('click', send);
     sheet.querySelector('.tml-key-google').addEventListener('click', pair);
     sheet.querySelector('.tml-key-btn').addEventListener('click', submitKey);
+    noteLink.addEventListener('click', pair);
     keyInput = sheet.querySelector('.tml-key-in');
     keyInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitKey(); });
     inputEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
   }
 
-  function note(text) {
+  function note(text, showLink) {
     noteEl.textContent = text || '';
     noteEl.hidden = !text;
+    if (noteLink) noteLink.hidden = !showLink;
   }
 
   function keyNeeded(on) {
@@ -108,7 +114,7 @@
       .then(function (res) { return res.text(); })
       .then(function (txt) {
         var json = parseJson(txt) || {};
-        if (!json.ok || !json.token) { note('الكود انتهى — دوس اربط الجهاز تاني'); return; }
+        if (!json.ok || !json.token) { note('الكود انتهى، دوس اربط الجهاز تاني'); return; }
         saveKey(json.token);
         if (keyInput) keyInput.value = '';
         keyNeeded(false);
@@ -117,7 +123,7 @@
         if (poll) clearInterval(poll);
         poll = setInterval(load, 5000);
       })
-      .catch(function () { note('الكود انتهى — دوس اربط الجهاز تاني'); });
+      .catch(function () { note('الكود انتهى، دوس اربط الجهاز تاني'); });
   }
 
   function pair() {
@@ -144,7 +150,7 @@
     sending: 'بيتبعت للشيت…',
     sent: 'وصلت للشيت',
     empty: 'الرسالة فاضية، مبعتتهاش',
-    denied: 'الرمز مرفوض، اكتبه تاني',
+    unpaired: 'الجهاز مش مربوط — اربط الجهاز الأول',
     failed: 'مش قادر أبعت دلوقتي',
     unknown: 'مش قادر أتأكد إنها وصلت',
     signin: 'محتاج تسجيل دخول جوجل'
@@ -199,10 +205,16 @@
     });
   }
 
+  function unpaired() {
+    keyNeeded(true);
+    note(STATUS.unpaired, true);
+  }
+
   function send() {
     var text = (inputEl.value || '').trim();
     if (!text || !agent) return;
     var k = key();
+    if (!k) { unpaired(); return; }
     inputEl.value = '';
     var item = { text: requestText(agent, role, text), status: 'sending' };
     sent.push(item);
@@ -219,7 +231,7 @@
         if (!json) { item.status = 'signin'; keyNeeded(true); note('سجّل دخول جوجل الأول عشان تبعت.'); }
         else if (json.ok) item.status = 'sent';
         else if (json && json.skipped) item.status = 'empty';
-        else if (json && json.error === 'unauthorized') { item.status = 'denied'; keyNeeded(true); }
+        else if (json && json.error === 'unauthorized') { item.status = 'unpaired'; saveKey(''); unpaired(); }
         else if (json && json.error === 'rate') { item.status = 'failed'; note('بعته كتير في وقت قصير. استنى شوية.'); }
         else item.status = 'failed';
         render();
