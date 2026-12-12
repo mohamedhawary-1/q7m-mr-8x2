@@ -1,6 +1,6 @@
 (function () {
   var WEB_APP = 'https://script.google.com/macros/s/AKfycby2JMBoAiY55hw7Z1XYQ8Ew0D2pYHdKLNxKwTjZYErjlrAQrYbzq4Ha9mAOmDMUj9w65Q/exec';
-  var PAIR_URL = 'https://script.google.com/macros/s/AKfycbwF867lEBCLSBs5ZS0LUnioveev7c0oE31tO5LIRSv_oWt99ByIImEMS3ko9fBMmixQqA/exec';
+  var PAIR_URL = 'https://script.google.com/macros/s/AKfycbzmN7KfeWQKoYAhGcxmlkQZFVNj7ZjX-UXZmgTMww-4MyhfeSzY2rbqp43d1QOwuD6ArQ/exec';
   var sheet = null, listEl = null, inputEl = null, nameEl = null, noteEl = null, keyRow = null, keyInput = null;
   var agent = '', role = '', replies = [], sent = [], poll = null, lastPanelName = '';
 
