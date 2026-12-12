@@ -1,5 +1,6 @@
 (function () {
   var WEB_APP = 'https://script.google.com/macros/s/AKfycby2JMBoAiY55hw7Z1XYQ8Ew0D2pYHdKLNxKwTjZYErjlrAQrYbzq4Ha9mAOmDMUj9w65Q/exec';
+  var PAIR_URL = 'https://script.google.com/macros/s/AKfycbwF867lEBCLSBs5ZS0LUnioveev7c0oE31tO5LIRSv_oWt99ByIImEMS3ko9fBMmixQqA/exec';
   var sheet = null, listEl = null, inputEl = null, nameEl = null, noteEl = null, keyRow = null, keyInput = null;
   var agent = '', role = '', replies = [], sent = [], poll = null, lastPanelName = '';
 
@@ -68,7 +69,7 @@
     sheet.setAttribute('lang', 'ar');
     sheet.hidden = true;
     sheet.innerHTML = '<div class="tml-chat-head"><span class="tml-chat-who"></span><button type="button" class="tml-chat-x" aria-label="اقفل">×</button></div>' +
-      '<div class="tml-key-row" hidden><button type="button" class="tml-key-google">تسجيل الدخول بجوجل</button><input class="tml-key-in" type="password" placeholder="أو رمز الدخول" aria-label="رمز الدخول" /><button type="button" class="tml-key-btn">دخول</button></div>' +
+      '<div class="tml-key-row" hidden><button type="button" class="tml-key-google">اربط الجهاز</button></div>' +
       '<div class="tml-chat-log"></div>' +
       '<p class="tml-chat-note" hidden></p>' +
       '<div class="tml-chat-row"><input class="tml-chat-in" type="text" /><button type="button" class="tml-chat-send">إرسال</button></div>' +
@@ -79,13 +80,11 @@
     nameEl = sheet.querySelector('.tml-chat-who');
     noteEl = sheet.querySelector('.tml-chat-note');
     keyRow = sheet.querySelector('.tml-key-row');
-    keyInput = sheet.querySelector('.tml-key-in');
+    keyInput = null;
     sheet.querySelector('.tml-chat-x').addEventListener('click', close);
     sheet.querySelector('.tml-chat-send').addEventListener('click', send);
-    sheet.querySelector('.tml-key-btn').addEventListener('click', submitKey);
-    sheet.querySelector('.tml-key-google').addEventListener('click', function () { window.open(WEB_APP, '_blank'); });
+    sheet.querySelector('.tml-key-google').addEventListener('click', pair);
     inputEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
-    keyInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitKey(); });
   }
 
   function note(text) {
@@ -96,25 +95,38 @@
   function keyNeeded(on) {
     if (!keyRow) return;
     keyRow.hidden = !on;
-    if (on) { try { keyInput.focus(); } catch (e) {} }
+    if (on) { try { var g = sheet.querySelector('.tml-key-google'); if (g) g.focus(); } catch (e) {} }
   }
 
-  function submitKey() {
-    var v = (keyInput.value || '').trim();
-    if (!v) return;
-    fetchReplies(v).then(function (list) {
-      saveKey(v);
-      replies = list;
-      keyInput.value = '';
-      keyNeeded(false);
-      note('');
-      render();
-      if (poll) clearInterval(poll);
-      poll = setInterval(load, 5000);
-    }).catch(function () {
-      note('الرمز مش مقبول.');
-    });
+  function pair() {
+    var url = PAIR_URL + '?mode=pair&origin=' + encodeURIComponent(location.origin);
+    try { window.open(url, '_blank'); } catch (e) { location.href = url; }
+    note('كمّل الربط في التاب الجديد، وبعدها هرجع أحمّل الردود لوحدي.');
   }
+
+  function onPaired(token) {
+    if (!token) return;
+    saveKey(token);
+    keyNeeded(false);
+    note('');
+    load();
+    if (poll) clearInterval(poll);
+    poll = setInterval(load, 5000);
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://mohamedhawary-1.github.io') return;
+    var d = e.data || {};
+    if (d.type === 'tml-pair' && d.token) onPaired(String(d.token));
+  });
+
+  (function () {
+    var m = /[#&]k=([A-Za-z0-9]+)/.exec(location.hash || '');
+    if (m) {
+      onPaired(m[1]);
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+  })();
 
   var STATUS = {
     sending: 'بيتبعت للشيت…',
