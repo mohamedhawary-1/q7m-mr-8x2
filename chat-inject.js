@@ -108,7 +108,7 @@
       .then(function (res) { return res.text(); })
       .then(function (txt) {
         var json = parseJson(txt) || {};
-        if (!json.ok || !json.token) { note('الكود انتهى، دوس اربط الجهاز تاني'); return; }
+        if (!json.ok || !json.token) { note('الكود انتهى — دوس اربط الجهاز تاني'); return; }
         saveKey(json.token);
         if (keyInput) keyInput.value = '';
         keyNeeded(false);
@@ -117,7 +117,7 @@
         if (poll) clearInterval(poll);
         poll = setInterval(load, 5000);
       })
-      .catch(function () { note('الكود انتهى، دوس اربط الجهاز تاني'); });
+      .catch(function () { note('الكود انتهى — دوس اربط الجهاز تاني'); });
   }
 
   function pair() {
