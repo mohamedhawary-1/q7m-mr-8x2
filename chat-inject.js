@@ -196,9 +196,12 @@
       render();
     }).catch(function (err) {
       var code = (err && err.code) || '';
-      if (code === 'signin' || code === 'unauthorized' || code === 'nokey') {
+      if (code === 'signin') {
         keyNeeded(true);
-        note(code === 'unauthorized' && key() ? 'الرمز مرفوض. اكتبه تاني.' : 'اكتب رمز الدخول عشان تشوف الردود.');
+        note('سجّل دخول جوجل الأول عشان تشوف الردود.');
+      } else if (code === 'unauthorized' || code === 'nokey') {
+        if (code === 'unauthorized') saveKey('');
+        unpaired();
       } else {
         note('الشيت مش فاتح دلوقتي.');
       }
