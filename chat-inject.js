@@ -1,6 +1,6 @@
 (function () {
-  var WEB_APP = 'https://script.google.com/macros/s/AKfycby2JMBoAiY55hw7Z1XYQ8Ew0D2pYHdKLNxKwTjZYErjlrAQrYbzq4Ha9mAOmDMUj9w65Q/exec';
-  var PAIR_URL = 'https://script.google.com/macros/s/AKfycbzmN7KfeWQKoYAhGcxmlkQZFVNj7ZjX-UXZmgTMww-4MyhfeSzY2rbqp43d1QOwuD6ArQ/exec';
+  var WEB_APP = 'https://script.google.com/macros/s/AKfycbwNDtzAQ5_64GuTC9dgWdLkJWXRHpoQB6wANkyGtgC90C0SGZ1auV0ME3eIckc7-5gt1A/exec';
+  var PAIR_URL = 'https://script.google.com/macros/s/AKfycbwtRz1eMDBHYM892O0_fCBmEjIicftKxPZzqQCoXOK5IsSHZc7aEUZL3kgtM_O-iUjiMw/exec';
   var sheet = null, listEl = null, inputEl = null, nameEl = null, noteEl = null, keyRow = null, keyInput = null;
   var agent = '', role = '', replies = [], sent = [], poll = null, lastPanelName = '';
 
@@ -69,7 +69,7 @@
     sheet.setAttribute('lang', 'ar');
     sheet.hidden = true;
     sheet.innerHTML = '<div class="tml-chat-head"><span class="tml-chat-who"></span><button type="button" class="tml-chat-x" aria-label="اقفل">×</button></div>' +
-      '<div class="tml-key-row" hidden><button type="button" class="tml-key-google">اربط الجهاز</button><input class="tml-key-in" type="password" placeholder="أو الصق رمز الربط" aria-label="رمز الربط" /><button type="button" class="tml-key-btn">دخول</button></div>' +
+      '<div class="tml-key-row" hidden><button type="button" class="tml-key-google">اربط الجهاز</button><input class="tml-key-in" type="password" placeholder="اكتب كود الربط" aria-label="كود الربط" /><button type="button" class="tml-key-btn">دخول</button></div>' +
       '<div class="tml-chat-log"></div>' +
       '<p class="tml-chat-note" hidden></p>' +
       '<div class="tml-chat-row"><input class="tml-chat-in" type="text" /><button type="button" class="tml-chat-send">إرسال</button></div>' +
@@ -102,26 +102,28 @@
   }
 
   function submitKey() {
-    var v = (keyInput && keyInput.value || '').trim();
-    if (!v) return;
-    fetchReplies(v).then(function (list) {
-      saveKey(v);
-      replies = list;
-      keyInput.value = '';
-      keyNeeded(false);
-      note('');
-      render();
-      if (poll) clearInterval(poll);
-      poll = setInterval(load, 5000);
-    }).catch(function () {
-      note('الرمز مش مقبول.');
-    });
+    var code = (keyInput && keyInput.value || '').trim().toUpperCase();
+    if (!code) return;
+    fetch(WEB_APP + '?mode=claim&code=' + encodeURIComponent(code) + '&x=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) { return res.text(); })
+      .then(function (txt) {
+        var json = parseJson(txt) || {};
+        if (!json.ok || !json.token) { note('الكود انتهى، دوس اربط الجهاز تاني'); return; }
+        saveKey(json.token);
+        if (keyInput) keyInput.value = '';
+        keyNeeded(false);
+        note('');
+        load();
+        if (poll) clearInterval(poll);
+        poll = setInterval(load, 5000);
+      })
+      .catch(function () { note('الكود انتهى، دوس اربط الجهاز تاني'); });
   }
 
   function pair() {
     var url = PAIR_URL + '?mode=pair&origin=' + encodeURIComponent(location.origin);
     try { window.open(url, '_blank'); } catch (e) { location.href = url; }
-    note('كمّل الربط في التاب الجديد، وبعدها هرجع أحمّل الردود لوحدي.');
+    note('هتلاقي كود ٨ حروف في التاب الجديد. اكتبه فوق.');
   }
 
   function onPaired(token) {
@@ -134,19 +136,9 @@
     poll = setInterval(load, 5000);
   }
 
-  window.addEventListener('message', function (e) {
-    if (e.origin !== 'https://mohamedhawary-1.github.io') return;
-    var d = e.data || {};
-    if (d.type === 'tml-pair' && d.token) onPaired(String(d.token));
-  });
 
-  (function () {
-    var m = /[#&]k=([A-Za-z0-9]+)/.exec(location.hash || '');
-    if (m) {
-      onPaired(m[1]);
-      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-    }
-  })();
+
+
 
   var STATUS = {
     sending: 'بيتبعت للشيت…',
