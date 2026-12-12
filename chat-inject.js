@@ -69,7 +69,7 @@
     sheet.setAttribute('lang', 'ar');
     sheet.hidden = true;
     sheet.innerHTML = '<div class="tml-chat-head"><span class="tml-chat-who"></span><button type="button" class="tml-chat-x" aria-label="اقفل">×</button></div>' +
-      '<div class="tml-key-row" hidden><button type="button" class="tml-key-google">اربط الجهاز</button></div>' +
+      '<div class="tml-key-row" hidden><button type="button" class="tml-key-google">اربط الجهاز</button><input class="tml-key-in" type="password" placeholder="أو الصق رمز الربط" aria-label="رمز الربط" /><button type="button" class="tml-key-btn">دخول</button></div>' +
       '<div class="tml-chat-log"></div>' +
       '<p class="tml-chat-note" hidden></p>' +
       '<div class="tml-chat-row"><input class="tml-chat-in" type="text" /><button type="button" class="tml-chat-send">إرسال</button></div>' +
@@ -84,6 +84,9 @@
     sheet.querySelector('.tml-chat-x').addEventListener('click', close);
     sheet.querySelector('.tml-chat-send').addEventListener('click', send);
     sheet.querySelector('.tml-key-google').addEventListener('click', pair);
+    sheet.querySelector('.tml-key-btn').addEventListener('click', submitKey);
+    keyInput = sheet.querySelector('.tml-key-in');
+    keyInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitKey(); });
     inputEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') send(); });
   }
 
@@ -96,6 +99,23 @@
     if (!keyRow) return;
     keyRow.hidden = !on;
     if (on) { try { var g = sheet.querySelector('.tml-key-google'); if (g) g.focus(); } catch (e) {} }
+  }
+
+  function submitKey() {
+    var v = (keyInput && keyInput.value || '').trim();
+    if (!v) return;
+    fetchReplies(v).then(function (list) {
+      saveKey(v);
+      replies = list;
+      keyInput.value = '';
+      keyNeeded(false);
+      note('');
+      render();
+      if (poll) clearInterval(poll);
+      poll = setInterval(load, 5000);
+    }).catch(function () {
+      note('الرمز مش مقبول.');
+    });
   }
 
   function pair() {
